@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Test/cache
+.pytest_cache/
+.coverage
+
+# Local databases
+data/*.db
+
+# Uploaded/generated files
+data/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/

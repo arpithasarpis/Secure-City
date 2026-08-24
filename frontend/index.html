@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure City — Smart Civic & Law-and-Order Complaint Management System with AI Categorization, Geolocation Routing, and Zero-Knowledge Identity Protection.">
+  <title>Secure City — Smart Civic & Law-and-Order Grievance System</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Navigation Bar
+       ========================================================================== -->
+  <header class="navbar">
+    <div class="nav-brand" onclick="switchTab('home')">
+      <div class="brand-icon">🛡️</div>
+      <div>
+        <div data-i18n="app_title">Secure City</div>
+        <div style="font-size: 0.65rem; font-weight: 500; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.05em;">Smart Grievance Redressal</div>
+      </div>
+    </div>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a class="nav-item active" data-tab="home" data-i18n="nav_home">Home</a></li>
+        <li><a class="nav-item" data-tab="submit" data-i18n="nav_submit">Submit Complaint</a></li>
+        <li><a class="nav-item" data-tab="track" data-i18n="nav_track">Track Complaint</a></li>
+        <li><a class="nav-item" data-tab="citizen" data-i18n="nav_citizen">Citizen Portal</a></li>
+        <li><a class="nav-item" data-tab="police" data-i18n="nav_police">Police Portal</a></li>
+        <li><a class="nav-item" data-tab="panchayat" data-i18n="nav_panchayat">Panchayat Portal</a></li>
+        <li><a class="nav-item" data-tab="admin" data-i18n="nav_admin">Admin & Audit</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Language Switcher Dropdown (English, Kannada, Hindi, Telugu, Tamil, Malayalam) -->
+      <div class="lang-selector-wrapper">
+        <span class="lang-icon">🌐</span>
+        <select id="lang-select" class="lang-select" onchange="changeLanguage(this.value)" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+        </select>
+      </div>
+
+      <!-- Notifications -->
+      <div class="notif-badge-btn" onclick="switchTab('notifications')" title="In-App Notifications">
+        🔔
+        <span id="notif-counter-badge" class="notif-counter" style="display: none;">0</span>
+      </div>
+
+      <!-- Auth Container -->
+      <div id="nav-auth-container">
+        <button class="btn-auth" onclick="openAuthModal()">Login / Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Quick Demo Account Switcher Bar
+       ========================================================================== -->
+  <div class="container" style="margin-top: 1rem; margin-bottom: 0;">
+    <div class="demo-bar">
+      <div class="demo-title">
+        <span>⚡ <strong>Quick Demo Logins:</strong></span>
+      </div>
+      <div class="demo-buttons">
+        <button class="btn-demo btn-demo-citizen" onclick="quickDemoLogin('citizen_arpitha', 'CitizenPass123!', 'Citizen')">
+          👤 Citizen (Arpitha)
+        </button>
+        <button class="btn-demo btn-demo-police" onclick="quickDemoLogin('officer_vikram', 'PolicePass123!', 'Police')">
+          🚨 Police (Vikram)
+        </button>
+        <button class="btn-demo btn-demo-panchayat" onclick="quickDemoLogin('officer_gowda', 'PanchayatPass123!', 'Panchayat')">
+          🏙️ Panchayat (Gowda)
+        </button>
+        <button class="btn-demo btn-demo-admin" onclick="quickDemoLogin('admin_karnataka', 'AdminPass123!', 'Admin')">
+          🛡️ Admin (State Console)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       TAB 1: HOME & HERO VIEW
+       ========================================================================== -->
+  <main id="tab-home" class="tab-content active container">
+    <section class="hero">
+      <div class="hero-badge">
+        <span>🤖 AI NLP Categorization • 📍 Geolocation Routing • 🔒 Zero-Knowledge Anonymity</span>
+      </div>
+      <h1 class="hero-title" data-i18n="landing_hero_title">Automated Civic & Police Grievance Redressal</h1>
+      <p class="hero-desc" data-i18n="landing_hero_desc">
+        Empowering citizens with AI-driven automated complaint categorization, precise geolocation routing, and complete identity protection by default.
+      </p>
+      <div class="hero-cta-group">
+        <button class="btn-primary" onclick="switchTab('submit')">
+          <span>✍️ Report an Issue Now</span>
+        </button>
+        <button class="btn-secondary" onclick="switchTab('track')">
+          <span>🔍 Track Existing Case</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Key Highlights Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+      <div class="card" style="margin-bottom: 0;">
+        <div style="font-size: 2rem; margin-bottom: 0.75rem;">🤖</div>
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Intelligent NLP Classification</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Instant complaint categorization across Theft, Harassment, Street Lights, Garbage, and Water Supply using Scikit-Learn TF-IDF + Multinomial Naive Bayes.
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <div style="font-size: 2rem; margin-bottom: 0.75rem;">📍</div>
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Automated Geolocation Routing</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Haversine formula routes cases to the nearest physical Police Station or Grama Panchayat Ward Office based on coordinates.
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <div style="font-size: 2rem; margin-bottom: 0.75rem;">🔒</div>
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Zero-Knowledge Identity Protection</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+          Citizen identities are encrypted at rest with AES-256 and strictly concealed by default. Officials only see the complaint content.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       TAB 2: SUBMIT COMPLAINT FORM
+       ========================================================================== -->
+  <section id="tab-submit" class="tab-content container">
+    <div class="card" style="max-width: 800px; margin: 0 auto;">
+      <div class="card-header">
+        <div class="card-title">
+          <span>✍️</span>
+          <span data-i18n="form_btn_submit">Submit Grievance</span>
+        </div>
+        <span style="font-size: 0.85rem; color: var(--accent-cyan);">🔒 100% Identity Protected</span>
+      </div>
+
+      <form id="complaint-submit-form">
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_desc_label">Complaint Description</label>
+          <textarea id="complaint-description" class="form-control" required placeholder="Type issue description (e.g. 'Street light not working on 100ft road' or 'Gold chain snatched near market')..."></textarea>
+          <!-- Live AI detection tag -->
+          <div id="ai-category-badge" class="ai-badge" style="display: none;"></div>
+        </div>
+
+        <!-- Automatic Location & Landmark -->
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+            <label class="form-label" style="margin-bottom: 0;">Incident Location & GPS Coordinates</label>
+            <button type="button" id="btn-auto-locate" class="btn-locate" onclick="detectCurrentLocation()">
+              <span class="locate-icon">📍</span>
+              <span id="locate-btn-text">Auto-Detect My Current Location</span>
+            </button>
+          </div>
+          <div id="location-detection-badge" class="location-status-badge" style="display: none;"></div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin-top: 0.75rem;">
+            <div>
+              <label class="form-label" data-i18n="form_loc_label">Specific Landmark Location</label>
+              <input type="text" id="complaint-location" class="form-control" required placeholder="e.g. 100ft Road, Indiranagar" oninput="triggerLiveRoutingPreview()">
+            </div>
+            <div>
+              <label class="form-label">Latitude</label>
+              <input type="number" step="any" id="complaint-lat" class="form-control" value="12.9784" oninput="triggerLiveRoutingPreview()">
+            </div>
+            <div>
+              <label class="form-label">Longitude</label>
+              <input type="number" step="any" id="complaint-lon" class="form-control" value="77.6408" oninput="triggerLiveRoutingPreview()">
+            </div>
+          </div>
+
+          <div style="margin-top: 0.75rem;">
+            <label class="form-label" style="font-size: 0.8rem; color: var(--text-muted);">Or Choose City Zone Preset</label>
+            <select id="location-preset-select" class="form-control" style="font-size: 0.88rem;">
+              <option value="">-- Or Choose Bengaluru Landmark Preset --</option>
+              <option value="indiranagar">Indiranagar 100ft Road (East Zone)</option>
+              <option value="koramangala">Koramangala 80ft Road (South Zone)</option>
+              <option value="whitefield">Whitefield Main Road (IT Corridor)</option>
+              <option value="jayanagar">Jayanagar 4th Block (South Zone)</option>
+              <option value="mg_road">MG Road Metro Station (Central Zone)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Routing preview card -->
+        <div id="route-preview-box" style="display: none; background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-size: 0.9rem;">
+        </div>
+
+        <!-- Photo or Video Evidence Upload -->
+        <div class="form-group">
+          <label class="form-label">Attach Photo or Video Evidence (Optional)</label>
+          <div class="file-upload-dropzone" id="file-dropzone" onclick="document.getElementById('evidence-file-input').click()">
+            <input type="file" id="evidence-file-input" accept="image/*,video/*" style="display: none;" onchange="handleEvidenceFileSelect(event)">
+            <div class="upload-icon">📸 🎥</div>
+            <div class="upload-title">Click or Drag & Drop Photo / Video Evidence</div>
+            <div class="upload-subtitle">Supports JPG, PNG, WebP, MP4, WebM (Auto-compressed & securely encrypted)</div>
+          </div>
+          <div id="media-preview-container" class="media-preview-container" style="display: none;"></div>
+        </div>
+
+        <!-- Category (Optional Override) -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="form_cat_label">Category (AI Automatically Assigns if Unsure)</label>
+          <select id="complaint-category" class="form-control">
+            <option value="">-- Let AI Decide / Auto-Categorize --</option>
+            <optgroup label="Civic Issues (Panchayat)">
+              <option value="Street Light">Street Light</option>
+              <option value="Garbage">Garbage</option>
+              <option value="Water Supply">Water Supply</option>
+              <option value="Road Maintenance">Road Maintenance</option>
+              <option value="Drainage">Drainage</option>
+            </optgroup>
+            <optgroup label="Law & Order (Police)">
+              <option value="Theft">Theft</option>
+              <option value="Robbery">Robbery</option>
+              <option value="Harassment">Harassment</option>
+              <option value="Accident">Accident</option>
+              <option value="Suspicious Activity">Suspicious Activity</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Identity Protection Consent -->
+        <div class="form-group">
+          <label class="checkbox-card">
+            <input type="checkbox" id="identity-consent-checkbox">
+            <div class="checkbox-card-content">
+              <h4 data-i18n="form_identity_consent">Disclose Identity for Authorized Follow-up?</h4>
+              <p data-i18n="form_identity_consent_desc">
+                By default, your name and phone number are completely encrypted and hidden from investigating officials. Check this only if you want officers to contact you directly.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 1rem;">
+          <span data-i18n="form_btn_submit">Submit Complaint Securely</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       TAB 3: PUBLIC CASE TRACKING
+       ========================================================================== -->
+  <section id="tab-track" class="tab-content container">
+    <div class="card" style="max-width: 800px; margin: 0 auto 2rem;">
+      <div class="card-header">
+        <div class="card-title">
+          <span>🔍</span>
+          <span data-i18n="nav_track">Track Complaint Progress</span>
+        </div>
+      </div>
+      
+      <form onsubmit="handleTrackSubmit(event)" style="display: flex; gap: 0.75rem;">
+        <input type="text" id="track-input" class="form-control" required placeholder="Enter Case ID (e.g. POL-2026-00001 or CIV-2026-00001)" style="font-family: monospace; font-size: 1.1rem;">
+        <button type="submit" class="btn-primary" style="white-space: nowrap;">Track Case</button>
+      </form>
+    </div>
+
+    <div id="track-result-container" style="max-width: 800px; margin: 0 auto;"></div>
+  </section>
+
+  <!-- ==========================================================================
+       TAB 4: CITIZEN PORTAL
+       ========================================================================== -->
+  <section id="tab-citizen" class="tab-content container">
+    <div id="tab-citizen-content"></div>
+  </section>
+
+  <!-- ==========================================================================
+       TAB 5: POLICE PORTAL
+       ========================================================================== -->
+  <section id="tab-police" class="tab-content container">
+    <div id="tab-police-content"></div>
+  </section>
+
+  <!-- ==========================================================================
+       TAB 6: PANCHAYAT PORTAL
+       ========================================================================== -->
+  <section id="tab-panchayat" class="tab-content container">
+    <div id="tab-panchayat-content"></div>
+  </section>
+
+  <!-- ==========================================================================
+       TAB 7: ADMIN & AUDIT TRAIL PORTAL
+       ========================================================================== -->
+  <section id="tab-admin" class="tab-content container">
+    <div id="tab-admin-content"></div>
+  </section>
+
+  <!-- ==========================================================================
+       TAB 8: IN-APP NOTIFICATIONS DRAWER
+       ========================================================================== -->
+  <section id="tab-notifications" class="tab-content container">
+    <div id="tab-notifications-content" style="max-width: 800px; margin: 0 auto;"></div>
+  </section>
+
+  <!-- ==========================================================================
+       MODALS
+       ========================================================================== -->
+  
+  <!-- Success Modal -->
+  <div id="success-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('success-modal')">&times;</button>
+      <div id="success-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Case Management Modal (Police & Panchayat) -->
+  <div id="manage-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('manage-modal')">&times;</button>
+      <div id="manage-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Authentication Modal -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('auth-modal')">&times;</button>
+      <h2 style="font-weight: 700; margin-bottom: 1.5rem; text-align: center;">Citizen Account Login</h2>
+      
+      <form onsubmit="handleModalLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" id="auth-username" class="form-control" required placeholder="Enter username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="auth-password" class="form-control" required placeholder="Enter password">
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Sign In</button>
+      </form>
+      
+      <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
+        Or use the Quick Demo Logins at the top of the screen to test any official role!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function handleModalLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('auth-username').value;
+      const p = document.getElementById('auth-password').value;
+      await quickDemoLogin(u, p, 'User');
+      closeModal('auth-modal');
+    }
+  </script>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="footer">
+    <p><strong>Secure City</strong> — Automated Civic & Law-and-Order Grievance Redressal System</p>
+    <p style="margin-top: 0.35rem; font-size: 0.8rem;">
+      Built with FastAPI, SQLAlchemy ORM, Scikit-Learn NLP, and Cryptographic PII Security.
+    </p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

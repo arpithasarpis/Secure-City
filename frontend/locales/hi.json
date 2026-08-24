@@ -1,0 +1,58 @@
+{
+  "app_title": "सिक्योर सिटी (Secure City)",
+  "app_subtitle": "स्मार्ट नागरिक और कानून-व्यवस्था शिकायत प्रबंधन प्रणाली",
+  "nav_home": "होम",
+  "nav_submit": "शिकायत दर्ज करें",
+  "nav_track": "शिकायत ट्रैक करें",
+  "nav_citizen": "नागरिक पोर्टल",
+  "nav_police": "पुलिस पोर्टल",
+  "nav_panchayat": "पंचायत पोर्टल",
+  "nav_admin": "एडमिन पोर्टल",
+  "nav_logout": "लॉग आउट",
+
+  "landing_hero_title": "स्वचालित नागरिक एवं पुलिस शिकायत निवारण",
+  "landing_hero_desc": "एआई-आधारित स्वचालित शिकायत वर्गीकरण, सटीक भौगोलिक रूटिंग और पूर्ण नागरिक पहचान सुरक्षा के साथ सशक्तिकरण।",
+  "landing_btn_submit": "समस्या दर्ज करें",
+  "landing_btn_track": "मामला ट्रैक करें",
+
+  "form_desc_label": "शिकायत का विवरण",
+  "form_desc_placeholder": "घटना क्या, कब और कहाँ हुई, उसका विवरण दें...",
+  "form_loc_label": "घटना का स्थान / लैंडमार्क",
+  "form_loc_placeholder": "उदा. इंदिरानगर मेट्रो स्टेशन गेट 2 के पास",
+  "form_cat_label": "श्रेणी (वैकल्पिक — AI स्वतः पहचानता है)",
+  "form_cat_auto": "✨ AI स्वतः वर्गीकरण",
+  "form_identity_consent": "क्या आप अनुवर्ती कार्रवाई के लिए अपनी पहचान साझा करना चाहते हैं?",
+  "form_identity_consent_desc": "डिफ़ॉल्ट रूप से, आपका नाम और संपर्क विवरण पूरी तरह से एन्क्रिप्टेड और अधिकारियों से सुरक्षित रहता है।",
+  "form_btn_submit": "शिकायत सुरक्षित रूप से दर्ज करें",
+  "form_success": "शिकायत सफलतापूर्वक दर्ज की गई!",
+
+  "case_id_label": "केस / शिकायत आईडी",
+  "category_label": "श्रेणी",
+  "dept_label": "नियुक्त विभाग",
+  "authority_label": "नियुक्त प्राधिकरण",
+  "status_label": "वर्तमान स्थिति",
+  "date_submitted": "दर्ज करने की तिथि",
+  "last_updated": "अंतिम अपडेट",
+  "timeline_title": "स्थिति और जाँच समयरेखा",
+
+  "stats_total": "कुल शिकायतें",
+  "stats_active": "सक्रिय जाँच",
+  "stats_resolved": "समाधान किए गए मामले",
+  "stats_new": "नए मामले",
+  "stats_in_progress": "प्रगति में",
+
+  "police_dashboard_title": "कानून एवं व्यवस्था जाँच डैशबोर्ड",
+  "panchayat_dashboard_title": "ग्राम पंचायत नागरिक डैशबोर्ड",
+  "admin_dashboard_title": "सिस्टम ऑडिट एवं एनालिटिक्स कंसोल",
+
+  "btn_update_status": "स्थिति अपडेट करें",
+  "btn_add_remarks": "आधिकारिक टिप्पणी जोड़ें",
+  "remarks_placeholder": "जाँच नोट या समाधान टिप्पणी दर्ज करें...",
+
+  "lang_en": "English",
+  "lang_kn": "ಕನ್ನಡ (Kannada)",
+  "lang_hi": "हिन्दी (Hindi)",
+  "lang_te": "తెలుగు (Telugu)",
+  "lang_ta": "தமிழ் (Tamil)",
+  "lang_ml": "മലയാളം (Malayalam)"
+}

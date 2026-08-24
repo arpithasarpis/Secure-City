@@ -1,0 +1,58 @@
+{
+  "app_title": "Secure City",
+  "app_subtitle": "Smart Civic & Law-and-Order Complaint Management System",
+  "nav_home": "Home",
+  "nav_submit": "Submit Complaint",
+  "nav_track": "Track Complaint",
+  "nav_citizen": "Citizen Portal",
+  "nav_police": "Police Portal",
+  "nav_panchayat": "Panchayat Portal",
+  "nav_admin": "Admin Portal",
+  "nav_logout": "Logout",
+
+  "landing_hero_title": "Automated Civic & Police Grievance Redressal",
+  "landing_hero_desc": "Empowering citizens with AI-driven automated complaint categorization, precise geolocation routing, and complete identity protection by default.",
+  "landing_btn_submit": "Report an Issue Now",
+  "landing_btn_track": "Track Existing Case",
+
+  "form_desc_label": "Complaint Description",
+  "form_desc_placeholder": "Describe what happened, when, and where...",
+  "form_loc_label": "Incident Location / Landmark",
+  "form_loc_placeholder": "e.g. Near Indiranagar Metro Station Gate 2",
+  "form_cat_label": "Category (Optional — AI Auto-detects)",
+  "form_cat_auto": "✨ Auto-detect with AI / NLP",
+  "form_identity_consent": "Do you want to disclose your identity for authorized follow-up?",
+  "form_identity_consent_desc": "By default, your name and contact details are completely encrypted and hidden from officials.",
+  "form_btn_submit": "Submit Complaint Securely",
+  "form_success": "Complaint submitted successfully!",
+
+  "case_id_label": "Case / Complaint ID",
+  "category_label": "Category",
+  "dept_label": "Assigned Department",
+  "authority_label": "Assigned Authority",
+  "status_label": "Current Status",
+  "date_submitted": "Date Submitted",
+  "last_updated": "Last Updated",
+  "timeline_title": "Status & Investigation Timeline",
+
+  "stats_total": "Total Complaints",
+  "stats_active": "Active Investigations",
+  "stats_resolved": "Resolved Issues",
+  "stats_new": "New Cases",
+  "stats_in_progress": "In Progress",
+
+  "police_dashboard_title": "Law & Order Investigation Dashboard",
+  "panchayat_dashboard_title": "Grama Panchayat Civic Dashboard",
+  "admin_dashboard_title": "System Audit & Analytics Console",
+
+  "btn_update_status": "Update Status",
+  "btn_add_remarks": "Add Official Remarks",
+  "remarks_placeholder": "Enter investigation notes or resolution remarks...",
+
+  "lang_en": "English",
+  "lang_kn": "ಕನ್ನಡ (Kannada)",
+  "lang_hi": "हिन्दी (Hindi)",
+  "lang_te": "తెలుగు (Telugu)",
+  "lang_ta": "தமிழ் (Tamil)",
+  "lang_ml": "മലയാളം (Malayalam)"
+}

@@ -1,0 +1,58 @@
+{
+  "app_title": "ಸೆಕ್ಯೂರ್ ಸಿಟಿ (Secure City)",
+  "app_subtitle": "ಸ್ಮಾರ್ಟ್ ನಾಗರಿಕ ಮತ್ತು ಕಾನೂನು ಸುವ್ಯವಸ್ಥೆ ದೂರು ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ",
+  "nav_home": "ಮುಖಪುಟ",
+  "nav_submit": "ದೂರು ದಾಖಲಿಸಿ",
+  "nav_track": "ದೂರು ಸ್ಥಿತಿ ತಿಳಿಯಿರಿ",
+  "nav_citizen": "ನಾಗರಿಕ ಪೋರ್ಟಲ್",
+  "nav_police": "ಪೊಲೀಸ್ ಪೋರ್ಟಲ್",
+  "nav_panchayat": "ಪಂಚಾಯತ್ ಪೋರ್ಟಲ್",
+  "nav_admin": "ಅಡ್ಮಿನ್ ಪೋರ್ಟಲ್",
+  "nav_logout": "ನಿರ್ಗಮಿಸಿ (Logout)",
+
+  "landing_hero_title": "ಸ್ಮಾರ್ಟ್ ನಾಗರಿಕ ಮತ್ತು ಪೊಲೀಸ್ ದೂರು ಪರಿಹಾರ ವ್ಯವಸ್ಥೆ",
+  "landing_hero_desc": "ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಆಧಾರಿತ ಸ್ವಯಂಚಾಲಿತ ದೂರು ವರ್ಗೀಕರಣ, ನಿಖರವಾದ ಸ್ಥಳಾಧಾರಿತ ಮಾರ್ಗಸೂಚಿ ಮತ್ತು ಸಂಪೂರ್ಣ ನಾಗರಿಕ ಗೌಪ್ಯತೆಯೊಂದಿಗೆ ನಿಮ್ಮ ದೂರುಗಳನ್ನು ಸುಲಭವಾಗಿ ದಾಖಲಿಸಿ.",
+  "landing_btn_submit": "ದೂರು ಸಲ್ಲಿಸಿ",
+  "landing_btn_track": "ದೂರು ಪರಿಶೀಲಿಸಿ",
+
+  "form_desc_label": "ದೂರಿನ ವಿವರ",
+  "form_desc_placeholder": "ಘಟನೆ ನಡೆದ ಸ್ಥಳ ಮತ್ತು ವಿವರಗಳನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ...",
+  "form_loc_label": "ಘಟನಾ ಸ್ಥಳ / ಹೆಗ್ಗುರುತು",
+  "form_loc_placeholder": "ಉದಾ: ಇಂದಿರಾನಗರ ಮೆಟ್ರೋ ನಿಲ್ದಾಣದ ಬಳಿ",
+  "form_cat_label": "ವರ್ಗ (ಐಚ್ಛಿಕ — AI ಸ್ವಯಂ ಪತ್ತೆ ಮಾಡುತ್ತದೆ)",
+  "form_cat_auto": "✨ AI ಸ್ವಯಂಚಾಲಿತ ವರ್ಗೀಕರಣ",
+  "form_identity_consent": "ಅಧಿಕಾರಿಗಳ ಸಂಪರ್ಕಕ್ಕಾಗಿ ನಿಮ್ಮ ಗುರುತನ್ನು ಬಹಿರಂಗಪಡಿಸಲು ಸಮ್ಮತಿಸುತ್ತೀರಾ?",
+  "form_identity_consent_desc": "ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಸಂಪರ್ಕ ವಿವರಗಳನ್ನು ಅಧಿಕಾರಿಗಳಿಂದ ಸಂಪೂರ್ಣವಾಗಿ ಮರೆಮಾಡಲಾಗುತ್ತದೆ.",
+  "form_btn_submit": "ದೂರು ಸಲ್ಲಿಸಿ",
+  "form_success": "ದೂರು ಯಶಸ್ವಿಯಾಗಿ ದಾಖಲಾಗಿದೆ!",
+
+  "case_id_label": "ಪ್ರಕರಣ / ದೂರು ಸಂಖ್ಯೆ (Case ID)",
+  "category_label": "ವರ್ಗ",
+  "dept_label": "ನಿಯೋಜಿತ ಇಲಾಖೆ",
+  "authority_label": "ನಿಯೋಜಿತ ಪ್ರಾಧಿಕಾರ",
+  "status_label": "ಪ್ರಸ್ತುತ ಸ್ಥಿತಿ",
+  "date_submitted": "ಸಲ್ಲಿಸಿದ ದಿನಾಂಕ",
+  "last_updated": "ಕೊನೆಯ ಅಪ್‌ಡೇಟ್",
+  "timeline_title": "ಸ್ಥಿತಿ ಮತ್ತು ತನಿಖಾ ಪ್ರಗತಿಯ ಇತಿಹಾಸ",
+
+  "stats_total": "ಒಟ್ಟು ದೂರುಗಳು",
+  "stats_active": "ಪ್ರಗತಿಯಲ್ಲಿರುವ ದೂರುಗಳು",
+  "stats_resolved": "ಪರಿಹರಿಸಲಾದ ದೂರುಗಳು",
+  "stats_new": "ಹೊಸ ಪ್ರಕರಣಗಳು",
+  "stats_in_progress": "ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ",
+
+  "police_dashboard_title": "ಕಾನೂನು ಮತ್ತು ಸುವ್ಯವಸ್ಥೆ ಪೊಲೀಸ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+  "panchayat_dashboard_title": "ಗ್ರಾಮ ಪಂಚಾಯತ್ ನಾಗರಿಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+  "admin_dashboard_title": "ಸಿಸ್ಟಮ್ ಆಡಿಟ್ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ",
+
+  "btn_update_status": "ಸ್ಥಿತಿ ಬದಲಾಯಿಸಿ",
+  "btn_add_remarks": "ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ",
+  "remarks_placeholder": "ತನಿಖಾ ಅಥವಾ ಪರಿಹಾರದ ಟಿಪ್ಪಣಿಗಳನ್ನು ಬರೆಯಿರಿ...",
+
+  "lang_en": "English",
+  "lang_kn": "ಕನ್ನಡ (Kannada)",
+  "lang_hi": "ಹಿಂದಿ (Hindi)",
+  "lang_te": "ತೆಲುಗು (Telugu)",
+  "lang_ta": "ತಮಿಳು (Tamil)",
+  "lang_ml": "ಮಲಯಾಳಂ (Malayalam)"
+}
