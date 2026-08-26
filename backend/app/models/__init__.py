@@ -6,8 +6,13 @@ from app.models.complaint import (
     ComplaintType,
     LawAndOrderCategory,
     CivicCategory,
+    PWDCategory,
+    MunicipalCategory,
+    Severity,
     PoliceStatus,
     PanchayatStatus,
+    PWDStatus,
+    MunicipalStatus,
 )
 from app.models.notification import Notification
 from app.models.audit import AuditLog
@@ -23,8 +28,13 @@ __all__ = [
     "ComplaintType",
     "LawAndOrderCategory",
     "CivicCategory",
+    "PWDCategory",
+    "MunicipalCategory",
+    "Severity",
     "PoliceStatus",
     "PanchayatStatus",
+    "PWDStatus",
+    "MunicipalStatus",
     "Notification",
     "AuditLog",
 ]

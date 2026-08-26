@@ -8,6 +8,8 @@ from app.database import Base
 class AuthorityType(str, enum.Enum):
     POLICE = "Police"
     PANCHAYAT = "Panchayat"
+    PWD = "PWD"
+    MUNICIPAL = "Municipal"
 
 
 class Authority(Base):

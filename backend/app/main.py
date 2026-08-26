@@ -32,11 +32,15 @@ app.add_middleware(
 
 # Register API Routers
 from app.routes import auth, complaints, ai, police, panchayat, citizen, notifications, audit, i18n
+from app.routes import pwd, municipal, public_stats
 app.include_router(auth.router, prefix=settings.API_V1_STR)
 app.include_router(complaints.router, prefix=settings.API_V1_STR)
 app.include_router(ai.router, prefix=settings.API_V1_STR)
 app.include_router(police.router, prefix=settings.API_V1_STR)
 app.include_router(panchayat.router, prefix=settings.API_V1_STR)
+app.include_router(pwd.router, prefix=settings.API_V1_STR)
+app.include_router(municipal.router, prefix=settings.API_V1_STR)
+app.include_router(public_stats.router, prefix=settings.API_V1_STR)
 app.include_router(citizen.router, prefix=settings.API_V1_STR)
 app.include_router(notifications.router, prefix=settings.API_V1_STR)
 app.include_router(audit.router, prefix=settings.API_V1_STR)

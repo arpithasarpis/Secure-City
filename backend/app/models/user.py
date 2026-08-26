@@ -10,6 +10,8 @@ class UserRole(str, enum.Enum):
     CITIZEN = "Citizen"
     POLICE = "Police Official"
     PANCHAYAT = "Panchayat Official"
+    PWD = "PWD Official"
+    MUNICIPAL = "Municipal Official"
     ADMIN = "Admin"
 
 

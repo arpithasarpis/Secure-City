@@ -36,8 +36,18 @@ class ComplaintCreate(BaseModel):
     location_name: Optional[str] = Field(default=None, description="Landmark or location address name")
     category: Optional[str] = Field(default=None, description="Optional manual category; auto-classified if omitted")
     identity_disclosed: bool = Field(default=False, description="Consent to disclose identity for follow-up")
+    # Single file (legacy)
     media_url: Optional[str] = Field(default=None, description="URL/path of uploaded photo or video evidence")
     media_type: Optional[str] = Field(default=None, description="Type of evidence media ('image' or 'video')")
+    # Multiple files (new)
+    media_urls: Optional[str] = Field(default=None, description="JSON array string of multiple media URLs")
+
+
+class SOSCreate(BaseModel):
+    description: str = Field(default="SOS Emergency Alert", description="Brief SOS description")
+    latitude: float = Field(..., ge=-90.0, le=90.0, description="Current GPS latitude")
+    longitude: float = Field(..., ge=-180.0, le=180.0, description="Current GPS longitude")
+    location_name: Optional[str] = Field(default=None, description="Location name")
 
 
 class ComplaintResponse(BaseModel):
@@ -58,6 +68,11 @@ class ComplaintResponse(BaseModel):
     identity_disclosed: bool
     media_url: Optional[str] = None
     media_type: Optional[str] = None
+    media_urls: Optional[str] = None
+    severity: Optional[str] = "Medium"
+    police_involvement: Optional[bool] = False
+    ai_summary: Optional[str] = None
+    is_sos: Optional[bool] = False
     created_at: datetime
     updated_at: datetime
 

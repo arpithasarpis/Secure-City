@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Secure City — Smart Civic & Law-and-Order Complaint Management System with AI Categorization, Geolocation Routing, and Zero-Knowledge Identity Protection.">
-  <title>Secure City — Smart Civic & Law-and-Order Grievance System</title>
+  <meta name="description" content="Secure City — AI-Powered Civic Complaint Management. Report issues to Police, PWD, Municipal, and Panchayath departments instantly.">
+  <title>Secure City — AI Civic Complaint Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -17,24 +19,31 @@
       <div class="brand-icon">🛡️</div>
       <div>
         <div data-i18n="app_title">Secure City</div>
-        <div style="font-size: 0.65rem; font-weight: 500; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.05em;">Smart Grievance Redressal</div>
+        <div style="font-size: 0.65rem; font-weight: 500; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.05em;">AI Civic Complaint Management</div>
       </div>
     </div>
 
     <nav>
       <ul class="nav-links">
         <li><a class="nav-item active" data-tab="home" data-i18n="nav_home">Home</a></li>
-        <li><a class="nav-item" data-tab="submit" data-i18n="nav_submit">Submit Complaint</a></li>
-        <li><a class="nav-item" data-tab="track" data-i18n="nav_track">Track Complaint</a></li>
-        <li><a class="nav-item" data-tab="citizen" data-i18n="nav_citizen">Citizen Portal</a></li>
-        <li><a class="nav-item" data-tab="police" data-i18n="nav_police">Police Portal</a></li>
-        <li><a class="nav-item" data-tab="panchayat" data-i18n="nav_panchayat">Panchayat Portal</a></li>
-        <li><a class="nav-item" data-tab="admin" data-i18n="nav_admin">Admin & Audit</a></li>
+        <li><a class="nav-item" data-tab="submit" data-i18n="nav_submit">File Complaint</a></li>
+        <li><a class="nav-item" data-tab="track" data-i18n="nav_track">Track Case</a></li>
+        <li><a class="nav-item" data-tab="citizen" data-i18n="nav_citizen">My Portal</a></li>
+        <li><a class="nav-item dept-nav" data-tab="police">🚨 Police</a></li>
+        <li><a class="nav-item dept-nav" data-tab="pwd">🏗️ PWD</a></li>
+        <li><a class="nav-item dept-nav" data-tab="municipal">🏙️ Municipal</a></li>
+        <li><a class="nav-item dept-nav" data-tab="panchayat">🌿 Panchayat</a></li>
+        <li><a class="nav-item" data-tab="admin" data-i18n="nav_admin">Admin</a></li>
       </ul>
     </nav>
 
     <div class="nav-actions">
-      <!-- Language Switcher Dropdown (English, Kannada, Hindi, Telugu, Tamil, Malayalam) -->
+      <!-- SOS Emergency Button -->
+      <button id="sos-btn" class="btn-sos" onclick="openSOSModal()" title="SOS Emergency — Immediate Police Alert">
+        🆘 SOS
+      </button>
+
+      <!-- Language Switcher Dropdown -->
       <div class="lang-selector-wrapper">
         <span class="lang-icon">🌐</span>
         <select id="lang-select" class="lang-select" onchange="changeLanguage(this.value)" aria-label="Select Language">
@@ -70,16 +79,22 @@
       </div>
       <div class="demo-buttons">
         <button class="btn-demo btn-demo-citizen" onclick="quickDemoLogin('citizen_arpitha', 'CitizenPass123!', 'Citizen')">
-          👤 Citizen (Arpitha)
+          👤 Citizen
         </button>
-        <button class="btn-demo btn-demo-police" onclick="quickDemoLogin('officer_vikram', 'PolicePass123!', 'Police')">
-          🚨 Police (Vikram)
+        <button class="btn-demo btn-demo-police" onclick="quickDemoLogin('officer_vikram', 'PolicePass123!', 'Police Official')">
+          🚨 Police
         </button>
-        <button class="btn-demo btn-demo-panchayat" onclick="quickDemoLogin('officer_gowda', 'PanchayatPass123!', 'Panchayat')">
-          🏙️ Panchayat (Gowda)
+        <button class="btn-demo" style="background: rgba(251, 146, 60, 0.15); border-color: rgba(251, 146, 60, 0.4); color: #fb923c;" onclick="quickDemoLogin('officer_pwd', 'PwdPass123@', 'PWD Official')">
+          🏗️ PWD
+        </button>
+        <button class="btn-demo" style="background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.4); color: #a855f7;" onclick="quickDemoLogin('officer_municipal', 'Municipal123#', 'Municipal Official')">
+          🏙️ Municipal
+        </button>
+        <button class="btn-demo btn-demo-panchayat" onclick="quickDemoLogin('officer_gowda', 'PanchayatPass123!', 'Panchayat Official')">
+          🌿 Panchayat
         </button>
         <button class="btn-demo btn-demo-admin" onclick="quickDemoLogin('admin_karnataka', 'AdminPass123!', 'Admin')">
-          🛡️ Admin (State Console)
+          🛡️ Admin
         </button>
       </div>
     </div>
@@ -91,46 +106,54 @@
   <main id="tab-home" class="tab-content active container">
     <section class="hero">
       <div class="hero-badge">
-        <span>🤖 AI NLP Categorization • 📍 Geolocation Routing • 🔒 Zero-Knowledge Anonymity</span>
+        <span>🤖 AI Classification • 📍 GPS Routing • 🔒 Identity Protection • 🏗️ 4 Departments</span>
       </div>
-      <h1 class="hero-title" data-i18n="landing_hero_title">Automated Civic & Police Grievance Redressal</h1>
+      <h1 class="hero-title" data-i18n="landing_hero_title">AI-Powered Civic Complaint Management</h1>
       <p class="hero-desc" data-i18n="landing_hero_desc">
-        Empowering citizens with AI-driven automated complaint categorization, precise geolocation routing, and complete identity protection by default.
+        Report civic problems to Police, PWD, Municipal, or Panchayath. AI automatically classifies your complaint, detects severity, and routes it instantly to the right department.
       </p>
       <div class="hero-cta-group">
         <button class="btn-primary" onclick="switchTab('submit')">
-          <span>✍️ Report an Issue Now</span>
+          <span>✍️ File a Complaint</span>
         </button>
         <button class="btn-secondary" onclick="switchTab('track')">
-          <span>🔍 Track Existing Case</span>
+          <span>🔍 Track My Case</span>
+        </button>
+        <button class="btn-sos-hero" onclick="openSOSModal()">
+          <span>🆘 SOS Emergency</span>
         </button>
       </div>
     </section>
 
+    <!-- Department Stats Cards -->
+    <div id="dept-stats-section" style="margin-top: 2rem;">
+      <h2 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-secondary);">📊 Live Department Statistics</h2>
+      <div id="dept-stats-grid" class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        <div class="stat-card"><div class="stat-info"><div class="stat-value">—</div><div class="stat-label">Loading...</div></div></div>
+      </div>
+    </div>
+
     <!-- Key Highlights Grid -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
       <div class="card" style="margin-bottom: 0;">
         <div style="font-size: 2rem; margin-bottom: 0.75rem;">🤖</div>
-        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Intelligent NLP Classification</h3>
-        <p style="color: var(--text-secondary); font-size: 0.9rem;">
-          Instant complaint categorization across Theft, Harassment, Street Lights, Garbage, and Water Supply using Scikit-Learn TF-IDF + Multinomial Naive Bayes.
-        </p>
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">AI Classification & Severity</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Automatically categorizes complaints across 4 departments with severity detection and police-involvement analysis.</p>
       </div>
-
       <div class="card" style="margin-bottom: 0;">
         <div style="font-size: 2rem; margin-bottom: 0.75rem;">📍</div>
-        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Automated Geolocation Routing</h3>
-        <p style="color: var(--text-secondary); font-size: 0.9rem;">
-          Haversine formula routes cases to the nearest physical Police Station or Grama Panchayat Ward Office based on coordinates.
-        </p>
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">GPS Auto-Routing</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Haversine GPS routing to the nearest Police Station, PWD Division, Municipal Ward, or Panchayat office.</p>
       </div>
-
       <div class="card" style="margin-bottom: 0;">
         <div style="font-size: 2rem; margin-bottom: 0.75rem;">🔒</div>
-        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Zero-Knowledge Identity Protection</h3>
-        <p style="color: var(--text-secondary); font-size: 0.9rem;">
-          Citizen identities are encrypted at rest with AES-256 and strictly concealed by default. Officials only see the complaint content.
-        </p>
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">Zero-Knowledge Privacy</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">Citizen identities encrypted with AES-256. Officials see only the complaint content, never your identity.</p>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <div style="font-size: 2rem; margin-bottom: 0.75rem;">🆘</div>
+        <h3 style="font-weight: 700; margin-bottom: 0.5rem;">SOS Emergency Fast-Path</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem;">One-tap SOS bypasses the normal queue — instantly alerts the nearest police station with your GPS location.</p>
       </div>
     </div>
   </main>
@@ -139,38 +162,37 @@
        TAB 2: SUBMIT COMPLAINT FORM
        ========================================================================== -->
   <section id="tab-submit" class="tab-content container">
-    <div class="card" style="max-width: 800px; margin: 0 auto;">
+    <div class="card" style="max-width: 820px; margin: 0 auto;">
       <div class="card-header">
         <div class="card-title">
           <span>✍️</span>
-          <span data-i18n="form_btn_submit">Submit Grievance</span>
+          <span data-i18n="form_btn_submit">File a Complaint</span>
         </div>
-        <span style="font-size: 0.85rem; color: var(--accent-cyan);">🔒 100% Identity Protected</span>
+        <span style="font-size: 0.85rem; color: var(--accent-cyan);">🔒 100% Identity Protected by Default</span>
       </div>
 
       <form id="complaint-submit-form">
         <!-- Description -->
         <div class="form-group">
-          <label class="form-label" data-i18n="form_desc_label">Complaint Description</label>
-          <textarea id="complaint-description" class="form-control" required placeholder="Type issue description (e.g. 'Street light not working on 100ft road' or 'Gold chain snatched near market')..."></textarea>
-          <!-- Live AI detection tag -->
+          <label class="form-label" data-i18n="form_desc_label">Complaint Description *</label>
+          <textarea id="complaint-description" class="form-control" required placeholder="Describe the problem in detail (e.g. 'Large pothole near hospital entrance causing accidents' or 'Chain snatching near market at 8pm')..."></textarea>
           <div id="ai-category-badge" class="ai-badge" style="display: none;"></div>
         </div>
 
-        <!-- Automatic Location & Landmark -->
+        <!-- GPS Location -->
         <div class="form-group">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-            <label class="form-label" style="margin-bottom: 0;">Incident Location & GPS Coordinates</label>
+            <label class="form-label" style="margin-bottom: 0;">Incident Location & GPS Coordinates *</label>
             <button type="button" id="btn-auto-locate" class="btn-locate" onclick="detectCurrentLocation()">
               <span class="locate-icon">📍</span>
-              <span id="locate-btn-text">Auto-Detect My Current Location</span>
+              <span id="locate-btn-text">Auto-Detect My Location</span>
             </button>
           </div>
           <div id="location-detection-badge" class="location-status-badge" style="display: none;"></div>
 
           <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin-top: 0.75rem;">
             <div>
-              <label class="form-label" data-i18n="form_loc_label">Specific Landmark Location</label>
+              <label class="form-label" data-i18n="form_loc_label">Landmark / Location Name</label>
               <input type="text" id="complaint-location" class="form-control" required placeholder="e.g. 100ft Road, Indiranagar" oninput="triggerLiveRoutingPreview()">
             </div>
             <div>
@@ -186,7 +208,7 @@
           <div style="margin-top: 0.75rem;">
             <label class="form-label" style="font-size: 0.8rem; color: var(--text-muted);">Or Choose City Zone Preset</label>
             <select id="location-preset-select" class="form-control" style="font-size: 0.88rem;">
-              <option value="">-- Or Choose Bengaluru Landmark Preset --</option>
+              <option value="">-- Choose Bengaluru Landmark Preset --</option>
               <option value="indiranagar">Indiranagar 100ft Road (East Zone)</option>
               <option value="koramangala">Koramangala 80ft Road (South Zone)</option>
               <option value="whitefield">Whitefield Main Road (IT Corridor)</option>
@@ -197,39 +219,64 @@
         </div>
 
         <!-- Routing preview card -->
-        <div id="route-preview-box" style="display: none; background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-size: 0.9rem;">
-        </div>
+        <div id="route-preview-box" style="display: none; background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.3); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-size: 0.9rem;"></div>
 
-        <!-- Photo or Video Evidence Upload -->
+        <!-- Photo/Video Evidence Upload — Multiple Files -->
         <div class="form-group">
-          <label class="form-label">Attach Photo or Video Evidence (Optional)</label>
+          <label class="form-label">📎 Attach Photo/Video Evidence (Optional — Multiple Files Allowed)</label>
           <div class="file-upload-dropzone" id="file-dropzone" onclick="document.getElementById('evidence-file-input').click()">
-            <input type="file" id="evidence-file-input" accept="image/*,video/*" style="display: none;" onchange="handleEvidenceFileSelect(event)">
+            <input type="file" id="evidence-file-input" accept="image/*,video/*" style="display: none;" multiple onchange="handleEvidenceFilesSelect(event)">
             <div class="upload-icon">📸 🎥</div>
-            <div class="upload-title">Click or Drag & Drop Photo / Video Evidence</div>
-            <div class="upload-subtitle">Supports JPG, PNG, WebP, MP4, WebM (Auto-compressed & securely encrypted)</div>
+            <div class="upload-title">Click or Drag & Drop — Multiple Photos/Videos</div>
+            <div class="upload-subtitle">JPG, PNG, WebP, MP4, WebM • Max 10 files • 50MB each</div>
+          </div>
+          <!-- In-app live camera & video capture buttons -->
+          <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" style="font-size: 0.88rem; padding: 0.55rem 1.1rem; background: linear-gradient(135deg, #06b6d4, #3b82f6); border: none;" onclick="openInAppCamera('photo')">
+              📷 In-App Camera (Snap Photo)
+            </button>
+            <button type="button" class="btn-primary" style="font-size: 0.88rem; padding: 0.55rem 1.1rem; background: linear-gradient(135deg, #f43f5e, #a855f7); border: none;" onclick="openInAppCamera('video')">
+              🎥 In-App Video (Record Live)
+            </button>
+            <button type="button" class="btn-secondary" style="font-size: 0.85rem; padding: 0.55rem 1rem;" onclick="document.getElementById('evidence-file-input').click()">
+              📁 Browse Files
+            </button>
           </div>
           <div id="media-preview-container" class="media-preview-container" style="display: none;"></div>
         </div>
 
         <!-- Category (Optional Override) -->
         <div class="form-group">
-          <label class="form-label" data-i18n="form_cat_label">Category (AI Automatically Assigns if Unsure)</label>
+          <label class="form-label" data-i18n="form_cat_label">Category — AI Auto-Classifies (Optional Override)</label>
           <select id="complaint-category" class="form-control">
-            <option value="">-- Let AI Decide / Auto-Categorize --</option>
-            <optgroup label="Civic Issues (Panchayat)">
-              <option value="Street Light">Street Light</option>
-              <option value="Garbage">Garbage</option>
-              <option value="Water Supply">Water Supply</option>
-              <option value="Road Maintenance">Road Maintenance</option>
-              <option value="Drainage">Drainage</option>
-            </optgroup>
-            <optgroup label="Law & Order (Police)">
+            <option value="">-- Let AI Decide (Recommended) --</option>
+            <optgroup label="🚨 Law & Order (Police)">
               <option value="Theft">Theft</option>
               <option value="Robbery">Robbery</option>
               <option value="Harassment">Harassment</option>
               <option value="Accident">Accident</option>
               <option value="Suspicious Activity">Suspicious Activity</option>
+            </optgroup>
+            <optgroup label="🏗️ Infrastructure (PWD)">
+              <option value="Pothole">Pothole</option>
+              <option value="Road Damage">Road Damage</option>
+              <option value="Bridge Issue">Bridge Issue</option>
+              <option value="Flood/Waterlogging">Flood/Waterlogging</option>
+              <option value="Infrastructure">General Infrastructure</option>
+            </optgroup>
+            <optgroup label="🏙️ Municipal Services">
+              <option value="Garbage Collection">Garbage Collection</option>
+              <option value="Sewage">Sewage</option>
+              <option value="Park Maintenance">Park Maintenance</option>
+              <option value="Public Toilet">Public Toilet</option>
+              <option value="Building Violation">Building Violation</option>
+            </optgroup>
+            <optgroup label="🌿 Civic (Panchayat)">
+              <option value="Street Light">Street Light</option>
+              <option value="Garbage">Garbage</option>
+              <option value="Water Supply">Water Supply</option>
+              <option value="Road Maintenance">Road Maintenance</option>
+              <option value="Drainage">Drainage</option>
             </optgroup>
           </select>
         </div>
@@ -241,14 +288,14 @@
             <div class="checkbox-card-content">
               <h4 data-i18n="form_identity_consent">Disclose Identity for Authorized Follow-up?</h4>
               <p data-i18n="form_identity_consent_desc">
-                By default, your name and phone number are completely encrypted and hidden from investigating officials. Check this only if you want officers to contact you directly.
+                By default, your name and contact info are encrypted and hidden from officials. Check this only if you want officers to contact you directly.
               </p>
             </div>
           </label>
         </div>
 
         <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 1rem;">
-          <span data-i18n="form_btn_submit">Submit Complaint Securely</span>
+          <span data-i18n="form_btn_submit">Submit Complaint Securely 🔒</span>
         </button>
       </form>
     </div>
@@ -265,13 +312,11 @@
           <span data-i18n="nav_track">Track Complaint Progress</span>
         </div>
       </div>
-      
       <form onsubmit="handleTrackSubmit(event)" style="display: flex; gap: 0.75rem;">
-        <input type="text" id="track-input" class="form-control" required placeholder="Enter Case ID (e.g. POL-2026-00001 or CIV-2026-00001)" style="font-family: monospace; font-size: 1.1rem;">
+        <input type="text" id="track-input" class="form-control" required placeholder="Enter Case ID (e.g. POL-2026-00001, PWD-2026-00001, MUN-2026-00001)" style="font-family: monospace; font-size: 1.05rem;">
         <button type="submit" class="btn-primary" style="white-space: nowrap;">Track Case</button>
       </form>
     </div>
-
     <div id="track-result-container" style="max-width: 800px; margin: 0 auto;"></div>
   </section>
 
@@ -290,21 +335,35 @@
   </section>
 
   <!-- ==========================================================================
-       TAB 6: PANCHAYAT PORTAL
+       TAB 6: PWD PORTAL
+       ========================================================================== -->
+  <section id="tab-pwd" class="tab-content container">
+    <div id="tab-pwd-content"></div>
+  </section>
+
+  <!-- ==========================================================================
+       TAB 7: MUNICIPAL PORTAL
+       ========================================================================== -->
+  <section id="tab-municipal" class="tab-content container">
+    <div id="tab-municipal-content"></div>
+  </section>
+
+  <!-- ==========================================================================
+       TAB 8: PANCHAYAT PORTAL
        ========================================================================== -->
   <section id="tab-panchayat" class="tab-content container">
     <div id="tab-panchayat-content"></div>
   </section>
 
   <!-- ==========================================================================
-       TAB 7: ADMIN & AUDIT TRAIL PORTAL
+       TAB 9: ADMIN & AUDIT TRAIL PORTAL
        ========================================================================== -->
   <section id="tab-admin" class="tab-content container">
     <div id="tab-admin-content"></div>
   </section>
 
   <!-- ==========================================================================
-       TAB 8: IN-APP NOTIFICATIONS DRAWER
+       TAB 10: IN-APP NOTIFICATIONS DRAWER
        ========================================================================== -->
   <section id="tab-notifications" class="tab-content container">
     <div id="tab-notifications-content" style="max-width: 800px; margin: 0 auto;"></div>
@@ -313,7 +372,7 @@
   <!-- ==========================================================================
        MODALS
        ========================================================================== -->
-  
+
   <!-- Success Modal -->
   <div id="success-modal" class="modal-overlay">
     <div class="modal-box">
@@ -322,55 +381,211 @@
     </div>
   </div>
 
-  <!-- Case Management Modal (Police & Panchayat) -->
+  <!-- Case Management Modal (All departments) -->
   <div id="manage-modal" class="modal-overlay">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width: 640px;">
       <button class="modal-close" onclick="closeModal('manage-modal')">&times;</button>
       <div id="manage-modal-body"></div>
     </div>
   </div>
 
-  <!-- Authentication Modal -->
-  <div id="auth-modal" class="modal-overlay">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('auth-modal')">&times;</button>
-      <h2 style="font-weight: 700; margin-bottom: 1.5rem; text-align: center;">Citizen Account Login</h2>
-      
-      <form onsubmit="handleModalLogin(event)">
-        <div class="form-group">
-          <label class="form-label">Username</label>
-          <input type="text" id="auth-username" class="form-control" required placeholder="Enter username">
+  <!-- SOS Emergency Modal -->
+  <div id="sos-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 500px;">
+      <button class="modal-close" onclick="closeModal('sos-modal')">&times;</button>
+      <div id="sos-modal-body">
+        <div style="text-align: center; padding: 1rem 0;">
+          <div style="font-size: 3.5rem; margin-bottom: 0.75rem; animation: pulse 1s infinite;">🆘</div>
+          <h2 style="font-weight: 800; color: #f43f5e; margin-bottom: 0.5rem;">SOS Emergency Alert</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            This will immediately alert the nearest Police Station with your GPS location. Use only for genuine emergencies.
+          </p>
+          <div id="sos-location-status" style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); padding: 0.75rem; border-radius: var(--radius-md); margin-bottom: 1rem; font-size: 0.9rem;">
+            📡 Ready to capture your location...
+          </div>
+          <div class="form-group" style="text-align: left;">
+            <label class="form-label">Brief description (optional)</label>
+            <input type="text" id="sos-description" class="form-control" placeholder="e.g. Armed robbery, Medical emergency, Fire..." style="margin-bottom: 0.5rem;">
+          </div>
+          <div style="display: flex; gap: 0.75rem; justify-content: center; margin-top: 1rem;">
+            <button class="btn-secondary" onclick="closeModal('sos-modal')">Cancel</button>
+            <button id="sos-send-btn" class="btn-primary" style="background: linear-gradient(135deg, #f43f5e, #dc2626); border-color: #f43f5e;" onclick="sendSOSEmergency()">
+              🆘 SEND EMERGENCY ALERT NOW
+            </button>
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Password</label>
-          <input type="password" id="auth-password" class="form-control" required placeholder="Enter password">
-        </div>
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Sign In</button>
-      </form>
-      
-      <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
-        Or use the Quick Demo Logins at the top of the screen to test any official role!
       </div>
     </div>
   </div>
 
-  <script>
-    async function handleModalLogin(e) {
-      e.preventDefault();
-      const u = document.getElementById('auth-username').value;
-      const p = document.getElementById('auth-password').value;
-      await quickDemoLogin(u, p, 'User');
-      closeModal('auth-modal');
-    }
-  </script>
+  <!-- Authentication Modal (Login + Register) -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 500px;">
+      <button class="modal-close" onclick="closeModal('auth-modal')">&times;</button>
+
+      <!-- Tab switcher inside modal -->
+      <div style="display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 1.5rem;">
+        <button id="auth-tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button id="auth-tab-register" class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="auth-login-form">
+        <h3 style="font-weight: 700; margin-bottom: 1.25rem;">Welcome Back</h3>
+        <form onsubmit="handleModalLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="auth-username" class="form-control" required placeholder="Enter username">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="auth-password" class="form-control" required placeholder="Enter password">
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">Sign In</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.25rem; font-size: 0.85rem; color: var(--text-muted);">
+          New user? <button class="btn-link" onclick="switchAuthTab('register')">Create an account →</button>
+        </p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="auth-register-form" style="display: none;">
+        <h3 style="font-weight: 700; margin-bottom: 1.25rem;">Create Account</h3>
+        <form onsubmit="handleModalRegister(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" id="reg-name" class="form-control" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">User Type / Department *</label>
+            <select id="reg-role" class="form-control" required>
+              <option value="Citizen">Public User / Citizen</option>
+              <option value="Police Official">Police</option>
+              <option value="PWD Official">PWD (Public Works Department)</option>
+              <option value="Municipal Official">Municipal</option>
+              <option value="Panchayat Official">Panchayath</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username *</label>
+            <input type="text" id="reg-username" class="form-control" required placeholder="Choose a username (3–50 chars)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" id="reg-password" class="form-control" required placeholder="Min 8 chars, upper, lower, digit, special char" oninput="checkPasswordStrength(this.value)">
+            <div id="password-strength-bar" style="margin-top: 0.5rem; height: 4px; border-radius: 2px; transition: all 0.3s;"></div>
+            <div id="password-strength-msg" style="font-size: 0.78rem; margin-top: 0.35rem; color: var(--text-muted);"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password *</label>
+            <input type="password" id="reg-confirm-password" class="form-control" required placeholder="Re-enter your password">
+          </div>
+          <div id="reg-error" style="color: #f43f5e; font-size: 0.85rem; margin-bottom: 0.75rem; display: none;"></div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">Create Account →</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.25rem; font-size: 0.85rem; color: var(--text-muted);">
+          Already have an account? <button class="btn-link" onclick="switchAuthTab('login')">Sign in →</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live In-App Camera & Video Recorder Modal -->
+  <div id="camera-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 600px; padding: 1.5rem;">
+      <button class="modal-close" onclick="closeCameraModal()">&times;</button>
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span style="font-size: 1.3rem;" id="camera-modal-icon">📷</span>
+          <h3 style="font-weight: 700; margin: 0;" id="camera-modal-title">Live In-App Camera</h3>
+        </div>
+        <!-- Mode switcher inside camera modal -->
+        <div style="display: flex; background: rgba(15, 23, 42, 0.8); border-radius: var(--radius-full); padding: 2px; border: 1px solid var(--border-color);">
+          <button type="button" id="cam-mode-photo-btn" class="cam-tab active" onclick="switchCameraMode('photo')">📷 Photo</button>
+          <button type="button" id="cam-mode-video-btn" class="cam-tab" onclick="switchCameraMode('video')">🎥 Video</button>
+        </div>
+      </div>
+
+      <!-- Camera status & error alerts -->
+      <div id="camera-status-msg" style="display: none; padding: 0.75rem 1rem; border-radius: var(--radius-md); font-size: 0.88rem; margin-bottom: 1rem;"></div>
+
+      <!-- Live Viewfinder / Preview Container -->
+      <div class="camera-viewfinder-wrapper" id="camera-viewfinder-box">
+        <!-- Live Video Element -->
+        <video id="camera-video-stream" autoplay playsinline muted style="width: 100%; height: 320px; object-fit: cover; border-radius: var(--radius-md); background: #000; display: block;"></video>
+        
+        <!-- Snapshot Canvas (Hidden, used for photo processing) -->
+        <canvas id="camera-snapshot-canvas" style="display: none;"></canvas>
+
+        <!-- Photo Review Preview Image -->
+        <img id="camera-captured-image" style="display: none; width: 100%; height: 320px; object-fit: contain; border-radius: var(--radius-md); background: #0b0f19;" alt="Captured Photo">
+
+        <!-- Recorded Video Review Player -->
+        <video id="camera-recorded-video" controls playsinline style="display: none; width: 100%; height: 320px; object-fit: contain; border-radius: var(--radius-md); background: #000;"></video>
+
+        <!-- Live Recording Indicator Overlay -->
+        <div id="recording-live-indicator" class="recording-pill" style="display: none;">
+          <span class="rec-dot"></span>
+          <span id="recording-timer-text">00:00</span>
+        </div>
+      </div>
+
+      <!-- Camera Controls Bar -->
+      <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <!-- Left: Device camera selector (if multiple cameras exist) -->
+        <div id="camera-device-select-container" style="display: none;">
+          <select id="camera-device-select" class="form-control" style="padding: 0.35rem 0.75rem; font-size: 0.8rem; max-width: 180px;" onchange="switchCameraDevice(this.value)">
+          </select>
+        </div>
+
+        <!-- Center: Primary Action Controls -->
+        <div style="display: flex; gap: 0.75rem; align-items: center; margin: 0 auto;">
+          <!-- Photo Mode Controls -->
+          <div id="cam-photo-controls" style="display: flex; gap: 0.75rem;">
+            <button type="button" id="btn-snap-photo" class="btn-primary" style="padding: 0.65rem 1.4rem; background: linear-gradient(135deg, #06b6d4, #3b82f6); font-weight: 700;" onclick="snapPhoto()">
+              📸 Snap Photo
+            </button>
+            <button type="button" id="btn-retake-photo" class="btn-secondary" style="display: none;" onclick="retakePhoto()">
+              🔄 Retake
+            </button>
+            <button type="button" id="btn-use-photo" class="btn-primary" style="display: none; background: #10b981; border-color: #10b981;" onclick="attachCapturedPhoto()">
+              ✅ Attach Photo
+            </button>
+          </div>
+
+          <!-- Video Mode Controls -->
+          <div id="cam-video-controls" style="display: none; gap: 0.75rem;">
+            <button type="button" id="btn-start-record" class="btn-primary" style="padding: 0.65rem 1.4rem; background: linear-gradient(135deg, #f43f5e, #dc2626); font-weight: 700;" onclick="startVideoRecording()">
+              🔴 Start Recording
+            </button>
+            <button type="button" id="btn-stop-record" class="btn-primary" style="display: none; padding: 0.65rem 1.4rem; background: #fbbf24; color: #000; font-weight: 700;" onclick="stopVideoRecording()">
+              ⏹️ Stop Recording
+            </button>
+            <button type="button" id="btn-retake-video" class="btn-secondary" style="display: none;" onclick="retakeVideo()">
+              🔄 Record Again
+            </button>
+            <button type="button" id="btn-use-video" class="btn-primary" style="display: none; background: #10b981; border-color: #10b981;" onclick="attachCapturedVideo()">
+              ✅ Attach Video
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Cancel / Close -->
+        <div>
+          <button type="button" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="closeCameraModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==========================================================================
        Footer
        ========================================================================== -->
   <footer class="footer">
-    <p><strong>Secure City</strong> — Automated Civic & Law-and-Order Grievance Redressal System</p>
+    <p><strong>Secure City</strong> — AI-Powered Civic Complaint Management System</p>
     <p style="margin-top: 0.35rem; font-size: 0.8rem;">
-      Built with FastAPI, SQLAlchemy ORM, Scikit-Learn NLP, and Cryptographic PII Security.
+      Police • PWD • Municipal • Panchayath | FastAPI · SQLAlchemy · Scikit-Learn NLP · AES-256 Encryption
     </p>
   </footer>
 

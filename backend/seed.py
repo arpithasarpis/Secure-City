@@ -91,7 +91,83 @@ SAMPLE_AUTHORITIES = [
         "location": "Kadugodi Circle, Station Road",
         "contact": "+91-80-28450000",
         "service_area": "Kadugodi & Belathur [DEMO DATA]"
-    }
+    },
+
+    # PWD Divisions
+    {
+        "name": "BBMP PWD Division - East",
+        "authority_type": AuthorityType.PWD,
+        "latitude": 12.9784,
+        "longitude": 77.6408,
+        "location": "Indiranagar Division Office",
+        "contact": "+91-80-22221111",
+        "service_area": "Indiranagar, HAL, Old Airport Road [DEMO DATA]"
+    },
+    {
+        "name": "BBMP PWD Division - South",
+        "authority_type": AuthorityType.PWD,
+        "latitude": 12.9250,
+        "longitude": 77.5838,
+        "location": "Jayanagar Division Office",
+        "contact": "+91-80-22221112",
+        "service_area": "Jayanagar, JP Nagar, Koramangala [DEMO DATA]"
+    },
+    {
+        "name": "BBMP PWD Division - North",
+        "authority_type": AuthorityType.PWD,
+        "latitude": 13.0350,
+        "longitude": 77.5970,
+        "location": "Hebbal Division Office",
+        "contact": "+91-80-22221113",
+        "service_area": "Hebbal, Yelahanka, Thanisandra [DEMO DATA]"
+    },
+    {
+        "name": "BBMP PWD Division - West",
+        "authority_type": AuthorityType.PWD,
+        "latitude": 12.9716,
+        "longitude": 77.5510,
+        "location": "Rajajinagar Division Office",
+        "contact": "+91-80-22221114",
+        "service_area": "Rajajinagar, Vijayanagar, Basaveshwaranagar [DEMO DATA]"
+    },
+
+    # Municipal Corporations / Wards
+    {
+        "name": "BBMP Municipal Ward - Shivajinagar",
+        "authority_type": AuthorityType.MUNICIPAL,
+        "latitude": 12.9849,
+        "longitude": 77.6009,
+        "location": "Shivajinagar Ward Office",
+        "contact": "+91-80-22660001",
+        "service_area": "Shivajinagar, Frazer Town, Richards Town [DEMO DATA]"
+    },
+    {
+        "name": "BBMP Municipal Ward - Koramangala",
+        "authority_type": AuthorityType.MUNICIPAL,
+        "latitude": 12.9352,
+        "longitude": 77.6245,
+        "location": "Koramangala Ward Office",
+        "contact": "+91-80-22660002",
+        "service_area": "Koramangala, HSR Layout, Madiwala [DEMO DATA]"
+    },
+    {
+        "name": "BBMP Municipal Ward - Whitefield",
+        "authority_type": AuthorityType.MUNICIPAL,
+        "latitude": 12.9698,
+        "longitude": 77.7499,
+        "location": "Whitefield Ward Office",
+        "contact": "+91-80-22660003",
+        "service_area": "Whitefield, Marathahalli, Kadugodi [DEMO DATA]"
+    },
+    {
+        "name": "BBMP Municipal Ward - Yelahanka",
+        "authority_type": AuthorityType.MUNICIPAL,
+        "latitude": 13.1004,
+        "longitude": 77.5963,
+        "location": "Yelahanka Ward Office",
+        "contact": "+91-80-22660004",
+        "service_area": "Yelahanka, Jakkur, Thanisandra [DEMO DATA]"
+    },
 ]
 
 SAMPLE_USERS = [
@@ -118,6 +194,22 @@ SAMPLE_USERS = [
         "name": "Panchayat Officer H. Gowda",
         "phone": "+91-9480802002",
         "email": "gowda.panchayat@securecity.gov.in"
+    },
+    {
+        "username": "officer_pwd",
+        "password": "PwdPass123@",
+        "role": UserRole.PWD,
+        "name": "PWD Engineer Ramesh Kumar",
+        "phone": "+91-9480803003",
+        "email": "ramesh.pwd@securecity.gov.in"
+    },
+    {
+        "username": "officer_municipal",
+        "password": "Municipal123#",
+        "role": UserRole.MUNICIPAL,
+        "name": "Municipal Commissioner Priya Nair",
+        "phone": "+91-9480804004",
+        "email": "priya.municipal@securecity.gov.in"
     },
     {
         "username": "admin_karnataka",
@@ -164,10 +256,10 @@ SAMPLE_USERS = [
 
 
 def seed_database():
-    """Seeds sample authorities, demo users, and sample initial complaints."""
+    """Seeds sample authorities, demo users, and sample initial complaints for all 4 departments."""
     db = SessionLocal()
     try:
-        print("[*] Seeding Secure City Authorities...")
+        print("[*] Seeding Secure City Authorities (Police, Panchayat, PWD, Municipal)...")
         for auth_data in SAMPLE_AUTHORITIES:
             existing = db.query(Authority).filter(Authority.name == auth_data["name"]).first()
             if not existing:
@@ -205,7 +297,8 @@ def seed_database():
 
         db.flush()
 
-        print("\n[*] Seeding Initial Demonstration Complaints...")
+        print("\n[*] Seeding Demonstration Complaints for all 4 departments...")
+
         # 1. Police sample complaint
         c_pol = db.query(Complaint).filter(Complaint.complaint_id == "POL-2026-00001").first()
         if not c_pol:
@@ -223,28 +316,22 @@ def seed_database():
                 authority_type="Police",
                 authority_id=police_auth.id if police_auth else None,
                 status="Investigation in Progress",
+                severity="High",
+                police_involvement=True,
+                ai_summary="Complaint Type: Law and Order | Category: Theft | Department: Police | Severity: High | Police Involvement Required: Yes",
                 identity_disclosed=False
             )
             db.add(c1)
             db.flush()
-
             h1 = StatusHistory(complaint_id=c1.id, old_status="Case Generated", new_status="Acknowledged", remarks="Officer assigned to inspect parking CCTV footage.")
             h2 = StatusHistory(complaint_id=c1.id, old_status="Acknowledged", new_status="Investigation in Progress", remarks="Suspect images retrieved from cameras.")
             db.add_all([h1, h2])
-
-            n1 = Notification(
-                user_id=arpitha.id,
-                complaint_id=c1.id,
-                message="Your case POL-2026-00001 is currently under investigation by the Police.",
-                is_read=False
-            )
+            n1 = Notification(user_id=arpitha.id, complaint_id=c1.id, message="Your case POL-2026-00001 is currently under investigation by the Police.", is_read=False)
             db.add(n1)
-
             aud1 = AuditLog(complaint_id=c1.id, action="Complaint created", user_role="Citizen", details="POL-2026-00001 submitted by citizen")
-            aud2 = AuditLog(complaint_id=c1.id, action="Status changed", user_role="Police Official", details="Status updated to Investigation in Progress")
-            db.add_all([aud1, aud2])
+            db.add(aud1)
 
-        # 2. Civic sample complaint
+        # 2. Civic/Panchayat sample complaint
         c_civ = db.query(Complaint).filter(Complaint.complaint_id == "CIV-2026-00001").first()
         if not c_civ:
             panch_auth = db.query(Authority).filter(Authority.name == "Domlur Grama Panchayat").first()
@@ -261,29 +348,97 @@ def seed_database():
                 authority_type="Panchayat",
                 authority_id=panch_auth.id if panch_auth else None,
                 status="In Progress",
+                severity="Low",
+                police_involvement=False,
+                ai_summary="Complaint Type: Civic | Category: Street Light | Department: Panchayat | Severity: Low | Police Involvement Required: No",
                 identity_disclosed=False
             )
             db.add(c2)
             db.flush()
-
             h3 = StatusHistory(complaint_id=c2.id, old_status="Submitted", new_status="Acknowledged", remarks="Complaint acknowledged by Domlur Grama Panchayat.")
             h4 = StatusHistory(complaint_id=c2.id, old_status="Acknowledged", new_status="In Progress", remarks="Electrical repair team dispatched.")
             db.add_all([h3, h4])
-
-            n2 = Notification(
-                user_id=arpitha.id,
-                complaint_id=c2.id,
-                message="Your civic complaint CIV-2026-00001 is currently in progress.",
-                is_read=False
-            )
+            n2 = Notification(user_id=arpitha.id, complaint_id=c2.id, message="Your civic complaint CIV-2026-00001 is currently in progress.", is_read=False)
             db.add(n2)
+            aud2 = AuditLog(complaint_id=c2.id, action="Complaint created", user_role="Citizen", details="CIV-2026-00001 created by citizen")
+            db.add(aud2)
 
-            aud3 = AuditLog(complaint_id=c2.id, action="Complaint created", user_role="Citizen", details="CIV-2026-00001 created by citizen")
-            aud4 = AuditLog(complaint_id=c2.id, action="Status changed", user_role="Panchayat Official", details="Status updated to In Progress")
-            db.add_all([aud3, aud4])
+        # 3. PWD sample complaint
+        c_pwd = db.query(Complaint).filter(Complaint.complaint_id == "PWD-2026-00001").first()
+        if not c_pwd:
+            pwd_auth = db.query(Authority).filter(Authority.name == "BBMP PWD Division - East").first()
+            arpitha = user_map.get("citizen_arpitha")
+            c3 = Complaint(
+                complaint_id="PWD-2026-00001",
+                citizen_id=arpitha.id if arpitha else None,
+                complaint_type="Infrastructure",
+                category="Pothole",
+                description="Large pothole near hospital entrance on 100ft road causing accidents and vehicle damage.",
+                latitude=12.9784,
+                longitude=77.6408,
+                location_name="100ft Road near Apollo Hospital, Indiranagar",
+                authority_type="PWD",
+                authority_id=pwd_auth.id if pwd_auth else None,
+                status="Site Inspection",
+                severity="High",
+                police_involvement=False,
+                ai_summary="Complaint Type: Infrastructure | Category: Pothole | Department: PWD | Severity: High | Police Involvement Required: No",
+                identity_disclosed=False
+            )
+            db.add(c3)
+            db.flush()
+            h5 = StatusHistory(complaint_id=c3.id, old_status="PWD Assigned", new_status="Received", remarks="PWD Division East received the complaint.")
+            h6 = StatusHistory(complaint_id=c3.id, old_status="Received", new_status="Site Inspection", remarks="Engineer dispatched for site inspection.")
+            db.add_all([h5, h6])
+            if arpitha:
+                n3 = Notification(user_id=arpitha.id, complaint_id=c3.id, message="Your PWD complaint PWD-2026-00001 is under site inspection.", is_read=False)
+                db.add(n3)
+            aud3 = AuditLog(complaint_id=c3.id, action="PWD Complaint created", user_role="Citizen", details="PWD-2026-00001 submitted by citizen")
+            db.add(aud3)
+
+        # 4. Municipal sample complaint
+        c_mun = db.query(Complaint).filter(Complaint.complaint_id == "MUN-2026-00001").first()
+        if not c_mun:
+            mun_auth = db.query(Authority).filter(Authority.name == "BBMP Municipal Ward - Koramangala").first()
+            arpitha = user_map.get("citizen_arpitha")
+            c4 = Complaint(
+                complaint_id="MUN-2026-00001",
+                citizen_id=arpitha.id if arpitha else None,
+                complaint_type="Municipal Services",
+                category="Garbage Collection",
+                description="Garbage not collected for 5 days in our apartment complex. Overflowing bins causing health hazard.",
+                latitude=12.9352,
+                longitude=77.6245,
+                location_name="80ft Road, Koramangala 4th Block",
+                authority_type="Municipal",
+                authority_id=mun_auth.id if mun_auth else None,
+                status="Action Started",
+                severity="Medium",
+                police_involvement=False,
+                ai_summary="Complaint Type: Municipal Services | Category: Garbage Collection | Department: Municipal | Severity: Medium | Police Involvement Required: No",
+                identity_disclosed=False
+            )
+            db.add(c4)
+            db.flush()
+            h7 = StatusHistory(complaint_id=c4.id, old_status="Municipal Assigned", new_status="Received", remarks="Municipal ward office received complaint.")
+            h8 = StatusHistory(complaint_id=c4.id, old_status="Received", new_status="Inspection", remarks="Sanitation inspector visited the site.")
+            h9 = StatusHistory(complaint_id=c4.id, old_status="Inspection", new_status="Action Started", remarks="Garbage collection vehicle dispatched.")
+            db.add_all([h7, h8, h9])
+            if arpitha:
+                n4 = Notification(user_id=arpitha.id, complaint_id=c4.id, message="Your Municipal complaint MUN-2026-00001 — garbage collection team dispatched.", is_read=False)
+                db.add(n4)
+            aud4 = AuditLog(complaint_id=c4.id, action="Municipal Complaint created", user_role="Citizen", details="MUN-2026-00001 submitted by citizen")
+            db.add(aud4)
 
         db.commit()
-        print("\n[SUCCESS] Demo seed data successfully inserted!")
+        print("\n[SUCCESS] Demo seed data for all 4 departments successfully inserted!")
+        print("\nDemo Login Credentials:")
+        print("  Citizen:   citizen_arpitha / CitizenPass123!")
+        print("  Police:    officer_vikram  / PolicePass123!")
+        print("  Panchayat: officer_gowda   / PanchayatPass123!")
+        print("  PWD:       officer_pwd     / PwdPass123@")
+        print("  Municipal: officer_municipal / Municipal123#")
+        print("  Admin:     admin_karnataka / AdminPass123!")
     except Exception as e:
         db.rollback()
         print(f"[ERROR] Error seeding database: {e}")
